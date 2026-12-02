@@ -3,16 +3,16 @@
   "format": 1,
   "name": "Theme Park World",
   "repo": "cpressland/tpw-recomp",
-  "min": "0.90.0-beta.24",
-  "game": {
-    "kind": "iso",
-    "label": "Your Theme Park World disc image, TPWORLD.ISO (the README says which one).",
-    "check": { "iso9660": "TP.ICD" },
-    "dumps": [
-      { "name": "TPWORLD.ISO (Internet Archive)", "size": 656865280, "crc32": "db37dcbe" }
-    ]
-  },
   "inputs": [
+    {
+      "id": "game",
+      "label": "Your Theme Park World disc image, TPWORLD.ISO (the README says which one).",
+      "formats": [{ "type": "file" }],
+      "check": { "iso9660": "TP.ICD" },
+      "dumps": [
+        { "name": "TPWORLD.ISO (Internet Archive)", "size": 656865280, "crc32": "db37dcbe" }
+      ]
+    },
     {
       "id": "patch",
       "label": "The official 2.0 patch, themeparkworld20patch.zip (from ModDB).",
@@ -22,9 +22,10 @@
   ],
   "prepare": {
     "program": ["Theme Park World.app/Contents/MacOS/Theme Park World", "Theme-Park-World-x86_64.AppImage"],
-    "args": ["--install", "--progress-lines", "--iso", "{game}", "--patch", "{input:patch}"],
+    "args": ["--install", "--progress-lines", "--iso={input:game}", "--patch={input:patch}"],
     "label": "Building the game from your disc and the 2.0 patch (10 to 20 minutes)",
-    "timeout": 3600
+    "done": ["{data}/build/host/tpw"],
+    "keeps_copy": true
   },
   "start": {
     "program": ["Theme Park World.app/Contents/MacOS/Theme Park World", "Theme-Park-World-x86_64.AppImage"],
@@ -34,11 +35,7 @@
     {
       "id": "main",
       "format": "ini",
-      "file": [
-        { "path": "{install}/data/game/settings.ini", "if": "{install}/portable.txt" },
-        { "path": "{local}/Theme Park World/game/settings.ini", "if": "{local}/Theme Park World" },
-        { "path": "{local}/theme-park-world/game/settings.ini" }
-      ]
+      "file": [{ "path": "{data}/game/settings.ini" }]
     }
   ],
   "settings": [
@@ -127,22 +124,11 @@
       ]
     }
   ],
-  "saves": [
-    "{install}/data/game/save",
-    "{local}/Theme Park World/game/save",
-    "{local}/theme-park-world/game/save"
-  ],
+  "saves": ["{data}/game/save"],
   "folders": {
-    "saves": [
-      { "path": "{install}/data/game/save", "if": "{install}/portable.txt" },
-      { "path": "{local}/Theme Park World/game/save", "if": "{local}/Theme Park World" },
-      { "path": "{local}/theme-park-world/game/save" }
-    ],
-    "logs": [
-      { "path": "{install}/data/logs", "if": "{install}/portable.txt" },
-      { "path": "{home}/Library/Logs/Theme Park World", "if": "{home}/Library/Logs/Theme Park World" },
-      { "path": "{local}/theme-park-world/logs" }
-    ]
+    "game": [{ "path": "{data}/game" }],
+    "saves": [{ "path": "{data}/game/save" }],
+    "logs": [{ "path": "{data}/logs" }]
   },
   "actions": [
     { "id": "open-saves", "label": "Open saves", "open": "saves" },
