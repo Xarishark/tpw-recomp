@@ -465,6 +465,9 @@ class Install:
         if self.a.force:
             self.state = {}
         stale = self.stale(keys)
+        if PROGRESS_LINES and not stale:
+            say('progress 1 Already built')     # RecompLauncher's setup step, after every release
+            return
         # Downloading only when the disc's steps run and no files were given.
         fetch = 'data' in stale and self.a.download and not (self.a.iso and self.a.patch)
         steps = [('Checking the tools', self.check, None),
