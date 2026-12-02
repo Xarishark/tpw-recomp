@@ -97,10 +97,13 @@ builds the game with them and shows the build's progress, then Play starts
 the game directly. That comes from `recomplauncher.json`, which the AppImage
 carries at its top and the Mac release has beside the app, in
 `Theme-Park-World-VERSION-macos-arm64.zip`. The build is
-`--install --progress-lines --iso … --patch …` (the app takes `--install`
+`--install --progress-lines --iso=… --patch=…` (the app takes `--install`
 as AppRun does; `--progress-lines` adds the `progress 0.4 Title` lines the
-launcher reads), and Play sets `TPW_PLAY_NOW`, which presses Play once the
-game is built. Its settings are the game's own options below and those in
+launcher reads, and `progress 1 Already built` when nothing is out of date),
+and Play sets `TPW_PLAY_NOW`, which presses Play once the game is built. The
+game, its build, settings, saves and logs go in the launcher's data folder
+for the game (`RECOMPLAUNCHER_DATA`, `recompdata` in its folder), not the
+usual places above, even with a `portable.txt`. Its settings are the game's own options below and those in
 `settings.ini`. On a Mac, Sparkle stays off when RecompLauncher starts the
 app (`RECOMPLAUNCHER` is set), since the launcher installs the updates.
 Without these, the app and the AppImage are exactly as they were.
