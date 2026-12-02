@@ -3,9 +3,13 @@ import Foundation
 
 enum Paths {
     static let title = "Theme Park World"
-    /// A portable.txt beside the app: the game, its saves and logs in data/
-    /// beside it, not in Application Support and Logs.
+    /// RecompLauncher's RECOMPLAUNCHER_DATA (its {data}, recomplauncher.json),
+    /// or a portable.txt beside the app: the game, its saves and logs there
+    /// (data/ beside the app), not in Application Support and Logs.
     static let portable: URL? = {
+        if let data = ProcessInfo.processInfo.environment["RECOMPLAUNCHER_DATA"], !data.isEmpty {
+            return URL(fileURLWithPath: data)
+        }
         let beside = Bundle.main.bundleURL.deletingLastPathComponent()
         guard exists(beside.appendingPathComponent("portable.txt")) else { return nil }
         return beside.appendingPathComponent("data")

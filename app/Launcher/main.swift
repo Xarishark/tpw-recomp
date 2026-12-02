@@ -5,7 +5,7 @@
 //
 //   ~/Library/Application Support/Theme Park World/   the game (TPW_HOME: elsewhere)
 //   ~/Library/Logs/Theme Park World/                   tpw.log (the game), install.log (the build)
-//   (a portable.txt beside the app: both in data/ beside it, Paths)
+//   (RECOMPLAUNCHER_DATA, or a portable.txt beside the app: both there, Paths)
 //
 // --install [install.py's arguments] builds it without a window, as the
 // AppImage's AppRun does (RecompLauncher's setup step, recomplauncher.json).
