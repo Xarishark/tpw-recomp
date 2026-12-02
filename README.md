@@ -99,7 +99,8 @@ carries at its top and the Mac release has beside the app, in
 `Theme-Park-World-VERSION-macos-arm64.zip`. The build is
 `--install --progress-lines --iso=… --patch=…` (the app takes `--install`
 as AppRun does; `--progress-lines` adds the `progress 0.4 Title` lines the
-launcher reads, and `progress 1 Already built` when nothing is out of date),
+launcher reads, and `progress 1 Already built` when nothing is out of date
+and any `--iso` and `--patch` given are the copies it was built from),
 and Play sets `TPW_PLAY_NOW`, which presses Play once the game is built. The
 game, its build, settings, saves and logs go in the launcher's data folder
 for the game (`RECOMPLAUNCHER_DATA`, `recompdata` in its folder), not the

@@ -263,12 +263,30 @@ class Install:
                 'lift': f'{data}/{analysis}/{lift}',
                 'host': f'{data}/{analysis}/{lift}/{host}'}
 
+    def copies(self):
+        """--iso and --patch as given: path, size and mtime, kept with the disc's steps."""
+        out = {}
+        for name in ('iso', 'patch'):
+            path = getattr(self.a, name)
+            if path:
+                path = os.path.abspath(path)
+                try:
+                    st = os.stat(path)
+                    out[name] = [path, st.st_size, st.st_mtime_ns]
+                except OSError:
+                    out[name] = [path, None, None]
+        return out
+
     def stale(self, keys):
         """The parts out of date, in order: one stale part makes all after it so."""
         if not os.path.isdir(self.game):
             self.state.pop('data', None)
         if not os.path.exists(os.path.join(self.host, LIBRARY)):
             self.state.pop('host', None)
+        if PROGRESS_LINES:      # a launcher's copy, newly picked: the disc's steps again
+            made = self.state.get('copies', {})
+            if any(made.get(k) != v for k, v in self.copies().items()):
+                self.state.pop('data', None)
         out = []
         for k in ('data', 'analysis', 'lift', 'host'):
             if out or self.state.get(k) != keys[k]:
@@ -488,6 +506,8 @@ class Install:
             fn()
             if key:
                 self.state[key] = keys[key]
+                if key == 'data' and PROGRESS_LINES:
+                    self.state['copies'] = self.copies()
                 self.save_state()
             say(f'    {title.lower()}: {time.time() - t:.0f} s')
         say('@done')
